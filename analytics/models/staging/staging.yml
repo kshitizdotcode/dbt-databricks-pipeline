@@ -1,0 +1,42 @@
+models:
+  - name: stg_job_postings
+    description: 'Cleaned job postings, excluding source rows flagged with an error. One row per posting per scrape event.'
+    columns:
+      - name: job_id
+        description: 'Identifier for the job posting.'
+      - name: job_title
+        description: 'Title of the job posting.'
+      - name: company_name
+        description: 'Company listed for the posting, with surrounding whitespace removed.'
+      - name: job_location
+        description: 'Location listed for the job posting.'
+      - name: source_platform
+        description: "Source or platform through which the posting was found, with a leading 'via' prefix removed."
+      - name: job_posted_at
+        description: 'Posting date or time as provided by the source.'
+      - name: job_salary
+        description: 'Salary information as provided by the source.'
+      - name: job_schedule_type
+        description: 'Schedule type listed for the job, such as full-time or part-time.'
+      - name: job_work_from_home
+        description: 'Whether the posting indicates that the job can be done from home.'
+      - name: job_extensions_raw
+        description: 'Raw extension details associated with the posting.'
+      - name: searched_at
+        description: 'Timestamp when the search that returned this posting was performed.'
+      - name: search_date
+        description: 'Date when the search that returned this posting was performed.'
+      - name: search_term
+        description: 'Search term used to find the posting.'
+      - name: search_location
+        description: 'Location used in the search that returned the posting.'
+
+  - name: stg_job_skills
+    description: 'Cleaned job-to-skill associations, with one row per job and skill pair.'
+    columns:
+      - name: job_id
+        description: 'Identifier for the job posting associated with the skill.'
+      - name: skill_id
+        description: 'Identifier for the skill associated with the job.'
+      - name: skill_keyword
+        description: 'Skill keyword associated with the job, with surrounding whitespace removed.'
