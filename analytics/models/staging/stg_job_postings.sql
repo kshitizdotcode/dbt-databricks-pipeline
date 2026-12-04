@@ -34,8 +34,7 @@ cleaned as (
             job_extensions,
             "{{keyword}}"
         )
-            AS has_{{keyword | lower | replace(' ', '_')}}{{- "," if not loop.last }}
-
+            AS has_{{ slugify(keyword) }}{{- "," if not loop.last }}
     
     {% endfor %}
     FROM parsed
