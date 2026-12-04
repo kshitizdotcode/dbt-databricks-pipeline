@@ -20,8 +20,6 @@ models:
         description: 'Schedule type listed for the job, such as full-time or part-time.'
       - name: job_work_from_home
         description: 'Whether the posting indicates that the job can be done from home.'
-      - name: job_extensions_raw
-        description: 'Raw extension details associated with the posting.'
       - name: searched_at
         description: 'Timestamp when the search that returned this posting was performed.'
       - name: search_date
@@ -30,6 +28,14 @@ models:
         description: 'Search term used to find the posting.'
       - name: search_location
         description: 'Location used in the search that returned the posting.'
+      - name: has_health_insurance
+        description: 'Whether the posting lists health insurance among its extensions.'
+      - name: has_dental_insurance
+        description: 'Whether the posting lists dental insurance among its extensions.'
+      - name: has_paid_time_off
+        description: 'Whether the posting lists paid time off among its extensions.'
+      - name: has_no_degree_mentioned
+        description: 'Whether the posting lists no degree mentioned among its extensions.'
 
   - name: stg_job_skills
     description: 'Cleaned job-to-skill associations, with one row per job and skill pair.'
