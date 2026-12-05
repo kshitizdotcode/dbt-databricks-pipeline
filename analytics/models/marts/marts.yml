@@ -1,0 +1,40 @@
+models:
+  - name: fct_job_postings
+    description: 'Reporting-ready selection of job posting attributes, salary measures, and listed benefits. One row per staged posting observation; a job may appear more than once across scrape dates.'
+    columns:
+      - name: job_id
+        description: 'Identifier for the job posting.'
+      - name: job_title
+        description: 'Title of the job posting.'
+      - name: search_term
+        description: 'Search term used to find the posting.'
+      - name: company_name
+        description: 'Company listed for the posting, with surrounding whitespace removed.'
+      - name: job_location
+        description: 'Location listed for the job posting.'
+      - name: source_platform
+        description: "Source or platform through which the posting was found, with a leading 'via' prefix removed."
+      - name: job_schedule_type
+        description: 'Schedule type listed for the job, such as full-time or part-time.'
+      - name: job_work_from_home
+        description: 'Whether the posting indicates that the job can be done from home.'
+      - name: search_date
+        description: 'Date when the search that returned the posting was performed.'
+      - name: salary_min
+        description: 'Lower salary bound parsed from the source salary text, with K and M suffixes expanded; null when no number is found.'
+      - name: salary_max
+        description: 'Upper salary bound parsed from the source salary text, with K and M suffixes expanded; null when no number is found.'
+      - name: salary_avg
+        description: 'Arithmetic mean of the parsed salary bounds; null if either bound is unavailable.'
+      - name: salary_period
+        description: 'Salary period extracted from the source salary text, such as year, hour, month, day, or week.'
+      - name: salary_currency
+        description: 'Currency marker extracted from the source salary text; defaults to USD when salary text is present without a marker.'
+      - name: has_health_insurance
+        description: 'Whether the posting lists health insurance among its extensions.'
+      - name: has_dental_insurance
+        description: 'Whether the posting lists dental insurance among its extensions.'
+      - name: has_paid_time_off
+        description: 'Whether the posting lists paid time off among its extensions.'
+      - name: has_no_degree_mentioned
+        description: 'Whether the posting lists no degree mentioned among its extensions.'
