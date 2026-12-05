@@ -16,6 +16,16 @@ models:
         description: 'Posting date or time as provided by the source.'
       - name: job_salary
         description: 'Salary information as provided by the source.'
+      - name: salary_min
+        description: 'Lower salary bound parsed from the source salary text, with K and M suffixes expanded; null when no number is found.'
+      - name: salary_max
+        description: 'Upper salary bound parsed from the source salary text, with K and M suffixes expanded; null when no number is found.'
+      - name: salary_avg
+        description: 'Arithmetic mean of the parsed salary bounds; null if either bound is unavailable.'
+      - name: salary_period
+        description: 'Salary period extracted from the source salary text, such as year, hour, month, day, or week.'
+      - name: salary_currency
+        description: 'Currency marker extracted from the source salary text; defaults to USD when salary text is present without a marker.'
       - name: job_schedule_type
         description: 'Schedule type listed for the job, such as full-time or part-time.'
       - name: job_work_from_home
