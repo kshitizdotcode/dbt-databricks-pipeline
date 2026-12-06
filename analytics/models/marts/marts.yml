@@ -38,3 +38,37 @@ models:
         description: 'Whether the posting lists paid time off among its extensions.'
       - name: has_no_degree_mentioned
         description: 'Whether the posting lists no degree mentioned among its extensions.'
+
+  - name: dim_company
+    description: 'Company-level summary of job posting volume and average annual USD salary.'
+    columns:
+      - name: company_name
+        description: 'Company listed for the job postings.'
+      - name: total_job_postings
+        description: 'Number of job posting observations for the company.'
+      - name: avg_salary_year
+        description: 'Average salary for postings with salary in USD per year; null when no matching salary is available.'
+
+  - name: dim_skill
+    description: 'Skill catalog enriched with posting counts.'
+    columns:
+      - name: skill_id
+        description: 'Identifier for the skill.'
+      - name: display_name
+        description: 'Human-readable name of the skill.'
+      - name: category
+        description: 'Category assigned to the skill.'
+      - name: subcategory
+        description: 'Subcategory assigned to the skill.'
+      - name: postings_with_skill
+        description: 'Number of postings associated with the skill, defaulting to zero when no count is available.'
+
+  - name: bridge_job_skills
+    description: 'Associations between job postings and skills, with one row per job and skill pair.'
+    columns:
+      - name: job_id
+        description: 'Identifier for the job posting.'
+      - name: skill_id
+        description: 'Identifier for the skill associated with the job.'
+      - name: skill_keyword
+        description: 'Skill keyword associated with the job.'
