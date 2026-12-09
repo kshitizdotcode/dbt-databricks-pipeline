@@ -4,6 +4,8 @@ models:
     columns:
       - name: job_id
         description: 'Identifier for the job posting.'
+        data_tests:
+          - not_null
       - name: job_title
         description: 'Title of the job posting.'
       - name: company_name
@@ -18,8 +20,12 @@ models:
         description: 'Salary information as provided by the source.'
       - name: salary_min
         description: 'Lower salary bound parsed from the source salary text, with K and M suffixes expanded; null when no number is found.'
+        data_tests:
+          - non_negative
       - name: salary_max
         description: 'Upper salary bound parsed from the source salary text, with K and M suffixes expanded; null when no number is found.'
+        data_tests:
+          - non_negative
       - name: salary_avg
         description: 'Arithmetic mean of the parsed salary bounds; null if either bound is unavailable.'
       - name: salary_period
@@ -28,6 +34,12 @@ models:
         description: 'Currency marker extracted from the source salary text; defaults to USD when salary text is present without a marker.'
       - name: job_schedule_type
         description: 'Schedule type listed for the job, such as full-time or part-time.'
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Full-time', 'Part-time', 'Contractor', 'Internship']
+              config:
+                severity: warn
       - name: job_work_from_home
         description: 'Whether the posting indicates that the job can be done from home.'
       - name: searched_at
@@ -36,6 +48,10 @@ models:
         description: 'Date when the search that returned this posting was performed.'
       - name: search_term
         description: 'Search term used to find the posting.'
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Data Engineer', 'Data Analyst', 'Data Scientist']
       - name: search_location
         description: 'Location used in the search that returned the posting.'
       - name: has_health_insurance

@@ -4,12 +4,21 @@ models:
     columns:
       - name: job_id
         description: 'Identifier for the job posting.'
+        data_tests:
+          - not_null
+          - unique
       - name: job_title
         description: 'Title of the job posting.'
       - name: search_term
         description: 'Search term used to find the posting.'
       - name: company_name
         description: 'Company listed for the posting, with surrounding whitespace removed.'
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_company')
+                field: company_name
       - name: job_location
         description: 'Location listed for the job posting.'
       - name: source_platform
@@ -44,6 +53,9 @@ models:
     columns:
       - name: company_name
         description: 'Company listed for the job postings.'
+        data_tests:
+          - not_null
+          - unique
       - name: total_job_postings
         description: 'Number of job posting observations for the company.'
       - name: avg_salary_year
@@ -54,6 +66,9 @@ models:
     columns:
       - name: skill_id
         description: 'Identifier for the skill.'
+        data_tests:
+          - not_null
+          - unique
       - name: display_name
         description: 'Human-readable name of the skill.'
       - name: category
@@ -68,7 +83,19 @@ models:
     columns:
       - name: job_id
         description: 'Identifier for the job posting.'
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_job_postings')
+                field: job_id
       - name: skill_id
         description: 'Identifier for the skill associated with the job.'
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_skill')
+                field: skill_id
       - name: skill_keyword
         description: 'Skill keyword associated with the job.'

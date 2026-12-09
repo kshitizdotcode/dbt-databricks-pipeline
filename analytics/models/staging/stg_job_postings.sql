@@ -4,7 +4,7 @@
 with source as (
     SELECT *
     FROM {{ source('jobs', 'raw_job_postings') }}
-    where error IS NOT TRUE
+    where error IS NOT TRUE AND job_id IS NOT NULL
 ),
 
 parsed as (
@@ -45,10 +45,10 @@ cleaned as (
         job_work_from_home,
         search_time AS searched_at,
         search_date,
-            search_term,
+        search_term,
 
         search_location,
-        {% for keyword in extension_keywords -%}
+    {% for keyword in extension_keywords -%}
         ARRAY_CONTAINS(
             job_extensions,
             "{{keyword}}"
