@@ -52,6 +52,8 @@ The marts keep each job's **latest** scrape — the snapshot table keeps **every
 
 Structure, tests, and column descriptions were written along the way — the docs site is a rendering of work already done:
 
+**→ [kshitizdotcode.github.io/dbt-databricks-pipeline](https://kshitizdotcode.github.io/dbt-databricks-pipeline/)**
+
 The site shows:
 
 - The full **lineage graph** (raw → staging → intermediate → the star → snapshot)
